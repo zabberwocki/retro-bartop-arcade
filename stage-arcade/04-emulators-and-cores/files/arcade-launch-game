@@ -19,6 +19,48 @@ APPEND_CFG="${RUN_DIR}/retroarch-append.cfg"
 [ -f "${RUN_DIR}/controllers.cfg" ] && cat "${RUN_DIR}/controllers.cfg" >> "$APPEND_CFG"
 [ -f "${RUN_DIR}/video.cfg" ] && cat "${RUN_DIR}/video.cfg" >> "$APPEND_CFG"
 
+INVERT_JOYSTICKS="0"
+if [ -f "${RUN_DIR}/env" ]; then
+    # shellcheck disable=SC1091
+    source "${RUN_DIR}/env"
+fi
+case "${INVERT_JOYSTICKS,,}" in
+    1|true|yes) AX_L="+0"; AX_R="-0"; AX_U="+1"; AX_D="-1"; IS_INVERTED=1 ;;
+    *)          AX_L="-0"; AX_R="+0"; AX_U="-1"; AX_D="+1"; IS_INVERTED=0 ;;
+esac
+
+if [ "$CORE_NAME" = "mupen64plus_next" ]; then
+    cat >> "$APPEND_CFG" << EOF
+input_player1_l_x_minus_axis = "${AX_L}"
+input_player1_l_x_plus_axis = "${AX_R}"
+input_player1_l_y_minus_axis = "${AX_U}"
+input_player1_l_y_plus_axis = "${AX_D}"
+input_player1_left_axis = "nul"
+input_player1_right_axis = "nul"
+input_player1_up_axis = "nul"
+input_player1_down_axis = "nul"
+input_player2_l_x_minus_axis = "${AX_L}"
+input_player2_l_x_plus_axis = "${AX_R}"
+input_player2_l_y_minus_axis = "${AX_U}"
+input_player2_l_y_plus_axis = "${AX_D}"
+input_player2_left_axis = "nul"
+input_player2_right_axis = "nul"
+input_player2_up_axis = "nul"
+input_player2_down_axis = "nul"
+EOF
+elif [ "$IS_INVERTED" -eq 1 ]; then
+    cat >> "$APPEND_CFG" << EOF
+input_player1_left_axis = "${AX_L}"
+input_player1_right_axis = "${AX_R}"
+input_player1_up_axis = "${AX_U}"
+input_player1_down_axis = "${AX_D}"
+input_player2_left_axis = "${AX_L}"
+input_player2_right_axis = "${AX_R}"
+input_player2_up_axis = "${AX_U}"
+input_player2_down_axis = "${AX_D}"
+EOF
+fi
+
 export MESA_GL_VERSION_OVERRIDE=3.3
 export MESA_GLSL_VERSION_OVERRIDE=330
 export SDL_VIDEODRIVER="wayland,x11"

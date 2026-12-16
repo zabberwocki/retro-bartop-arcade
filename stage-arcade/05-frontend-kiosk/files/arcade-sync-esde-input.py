@@ -5,6 +5,7 @@ into /run/arcade/sdl_gamecontrollerconfig and ~/ES-DE/settings/es_input.xml so E
 boots straight into the system carousel without prompting to configure gamepads.
 """
 import os
+import re
 import xml.etree.ElementTree as ET
 
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
@@ -34,6 +35,23 @@ except Exception:
     pass
 
 os.makedirs("/run/arcade", exist_ok=True)
+
+
+def read_invert_flag() -> bool:
+    for path in ["/run/arcade/env", "/boot/firmware/arcade.conf", "/boot/arcade.conf"]:
+        if os.path.isfile(path):
+            try:
+                with open(path, "r", encoding="utf-8-sig", errors="ignore") as f:
+                    for line in f:
+                        m = re.match(r'^\s*INVERT_JOYSTICKS\s*=\s*["\']?([01trueyes]+)["\']?', line.strip(), re.I)
+                        if m:
+                            return m.group(1).lower() in ("1", "true", "yes")
+            except Exception:
+                pass
+    return False
+
+
+axis_suffix = "~" if read_invert_flag() else ""
 sdl_lines = []
 for guid, name in sorted(KNOWN_DEVICES):
     clean_name = name.replace(",", " ")
@@ -43,7 +61,7 @@ for guid, name in sorted(KNOWN_DEVICES):
     sdl_lines.append(
         f"{guid},{clean_name},platform:Linux,"
         f"a:b0,b:b1,x:b2,y:b3,leftshoulder:b6,rightshoulder:b7,"
-        f"lefttrigger:b4,righttrigger:b5,back:b8,start:b9,leftx:a0~,lefty:a1~,"
+        f"lefttrigger:b4,righttrigger:b5,back:b8,start:b9,leftx:a0{axis_suffix},lefty:a1{axis_suffix},"
     )
 
 with open(RUN_SDL, "w", encoding="utf-8") as f:
@@ -67,7 +85,7 @@ try:
 
     for guid, name in sorted(KNOWN_DEVICES):
         cfg = ET.SubElement(root, "inputConfig", type="controller", deviceName=name, deviceGUID=guid)
-        # Joystick Axes -> ES-DE D-Pad / Analog navigation (inversion already applied via SDL leftx:a0~,lefty:a1~)
+        # Joystick Axes -> ES-DE D-Pad / Analog navigation (inversion controlled by INVERT_JOYSTICKS via SDL)
         ET.SubElement(cfg, "input", name="leftthumbstickup", type="axis", id="1", value="-1")
         ET.SubElement(cfg, "input", name="leftthumbstickdown", type="axis", id="1", value="1")
         ET.SubElement(cfg, "input", name="leftthumbstickleft", type="axis", id="0", value="-1")

@@ -4,6 +4,13 @@ A reproducible, appliance-grade ARM64 (`aarch64`) Raspberry Pi OS Lite (`bookwor
 
 Power on -> silent custom boot splash (`splash.png` or `splash.mp4`) -> straight into **ES-DE**'s left-to-right horizontal system carousel in Kiosk Mode -> instant search/filter across 9,700+ ROM libraries -> play.
 
+## Download Pre-Built Image
+
+Ready-to-flash ARM64 Raspberry Pi 5 images are published on the [**GitHub Releases**](https://github.com/zabberwocki/retro-bartop-arcade/releases/latest) page:
+
+1. Download **`pi5-bartop-arcade.img.xz`** (and optionally `pi5-bartop-arcade.img.xz.sha256` to verify checksum integrity).
+2. Flash to a microSD card using **Raspberry Pi Imager** (**Choose OS** -> **Use custom** -> select `pi5-bartop-arcade.img.xz`). When prompted for **OS Customisation**, choose **No** so it preserves the pre-configured arcade settings.
+
 ---
 
 ## 1. Raspberry Pi 5 Physical Port Map
@@ -27,7 +34,7 @@ Side Edge (left to right):
                       Direct Micro-HDMI-to-HDMI cable here (either port works)
 ```
 
-> **Tip:** If Player 1 and Player 2 USB cables ever get plugged in backwards inside the closed cabinet, you do **not** need to open the cabinet—simply set `SWAP_PLAYERS="1"` in `arcade.conf` on the SD card's FAT32 boot partition (or over SSH).
+> **Tip:** If Player 1 and Player 2 USB cables ever get plugged in backwards inside the closed cabinet, set `SWAP_PLAYERS="1"` in `arcade.conf` on the SD card's FAT32 boot partition (or over SSH). If your joysticks were mounted upside down (180° rotated), set `INVERT_JOYSTICKS="1"` in `arcade.conf` to flip both joysticks in software across ES-DE, RetroArch, and N64.
 
 ---
 
