@@ -13,6 +13,18 @@ Ready-to-flash ARM64 Raspberry Pi 5 images are published on the [**GitHub Releas
 
 ---
 
+## 3D-Printed Cabinet & Build Guide
+
+Looking to 3D-print the full 1:1 scale interlocking bartop cabinet? Browse the interactive [**3D-Printed Bar-Top Arcade Build Guide**](https://zabberwocki.github.io/retro-bartop-arcade/) for print settings, tools/hardware BOM, and step-by-step illustrated assembly instructions — all 49 print-ready STLs live in [`stls/`](stls/) alongside the parametric Python CAD scripts in the repo root.
+
+![Assembled and Exploded 3D Cabinet Views](build-guide/static/img/03_assembled_3d_views.png)
+
+| 2D Side Cross-Section | Control Panel Layout | Universal VESA Monitor Mount |
+| :---: | :---: | :---: |
+| ![2D Side Cross-Section](build-guide/static/img/01_side_section_2d.png) | ![Control Panel A Layout](build-guide/static/img/02_control_panel_2d.png) | ![VESA Mount Cutaway](build-guide/static/img/step_09c_vesa_in_cabinet.png) |
+
+---
+
 ## 1. Raspberry Pi 5 Physical Port Map
 
 With the Raspberry Pi 5 oriented components-up and USB/Ethernet ports facing you:

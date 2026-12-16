@@ -1,0 +1,133 @@
+.heroBanner {
+  padding: 3.5rem 0;
+  background: linear-gradient(135deg, #1d222b 0%, #2b3240 100%);
+  color: #f4f6f8;
+  border-bottom: 3px solid var(--ifm-color-primary);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.heroCopy {
+  text-align: left;
+}
+
+.heroEyebrow {
+  display: inline-block;
+  padding: 0.28rem 0.7rem;
+  margin-bottom: 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 122, 41, 0.16);
+  border: 1px solid rgba(255, 122, 41, 0.45);
+  color: #ffae7d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.heroTitle {
+  font-size: 2.55rem;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 0.85rem;
+}
+
+.heroSubtitle {
+  font-size: 1.15rem;
+  color: #cfd6e0;
+  margin-bottom: 1.75rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.heroVisual {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 0.65rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.mainSection {
+  padding: 3rem 0 4rem;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem;
+  border-radius: 12px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-card-background-color);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.cardBadge {
+  align-self: flex-start;
+  padding: 0.2rem 0.6rem;
+  margin-bottom: 0.75rem;
+  border-radius: 6px;
+  background: rgba(217, 93, 22, 0.12);
+  color: var(--ifm-color-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.cardTitle {
+  font-size: 1.3rem;
+  margin-bottom: 0.55rem;
+}
+
+.cardDesc {
+  flex: 1;
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 1.1rem;
+}
+
+.cardLink {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cardLink:hover {
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 996px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroCopy {
+    text-align: center;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+}

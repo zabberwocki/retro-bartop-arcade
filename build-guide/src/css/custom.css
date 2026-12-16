@@ -1,0 +1,108 @@
+/**
+ * Retro arcade warm amber/orange theme overrides for Infima + IKEA-style step cards.
+ */
+
+:root {
+  --ifm-color-primary: #d95d16;
+  --ifm-color-primary-dark: #c35414;
+  --ifm-color-primary-darker: #b84f13;
+  --ifm-color-primary-darkest: #98410f;
+  --ifm-color-primary-light: #e66a22;
+  --ifm-color-primary-lighter: #e8722e;
+  --ifm-color-primary-lightest: #ec8b52;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #ff7a29;
+  --ifm-color-primary-dark: #ff690e;
+  --ifm-color-primary-darker: #ff6000;
+  --ifm-color-primary-darkest: #d24f00;
+  --ifm-color-primary-light: #ff8b44;
+  --ifm-color-primary-lighter: #ff9452;
+  --ifm-color-primary-lightest: #ffae7d;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
+}
+
+.markdown img {
+  border-radius: 8px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Furniture-manual step cards & engraved code pills */
+.step-card {
+  margin: 1.5rem 0 2.25rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 12px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-card-background-color);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.step-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.75rem;
+  border-radius: 6px;
+  background: #1e242b;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+}
+
+[data-theme='dark'] .step-num {
+  background: var(--ifm-color-primary);
+  color: #16181d;
+}
+
+.step-title {
+  margin: 0 !important;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.step-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.part-pill {
+  display: inline-block;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(217, 93, 22, 0.13);
+  border: 1px solid rgba(217, 93, 22, 0.35);
+  color: var(--ifm-color-primary);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tool-pill {
+  display: inline-block;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-font-color-base);
+  font-size: 0.8rem;
+  font-weight: 600;
+}

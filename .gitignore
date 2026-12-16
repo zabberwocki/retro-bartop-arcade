@@ -5,3 +5,6 @@ deploy/*.zip
 deploy/*.sha256
 __pycache__/
 *.pyc
+build-guide/node_modules/
+build-guide/build/
+build-guide/.docusaurus/
