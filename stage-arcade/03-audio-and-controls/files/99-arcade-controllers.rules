@@ -1,0 +1,15 @@
+# Deterministic udev tagging for dual Hikig / DragonRise Zero Delay USB Encoders (0079:0006)
+# Raspberry Pi 5 RP1 USB Topology:
+#   - Top Black USB 2.0    -> 1f00200000.usb (xhci-hcd.0) -> Player 1
+#   - Bottom Black USB 2.0 -> 1f00300000.usb (xhci-hcd.1) -> Player 2
+
+SUBSYSTEM=="input", ATTRS{idVendor}=="0079", ATTRS{idProduct}=="0006", KERNEL=="event*", ENV{ID_INPUT_JOYSTICK}="1", MODE="0666"
+SUBSYSTEM=="input", ATTRS{idVendor}=="0079", ATTRS{idProduct}=="0006", KERNEL=="js*", MODE="0666"
+
+# Player 1 Physical Port Symlinks (1f00200000.usb / xhci-hcd.0)
+SUBSYSTEM=="input", ATTRS{idVendor}=="0079", ATTRS{idProduct}=="0006", ENV{ID_PATH}=="*xhci-hcd.0*", KERNEL=="event*", ENV{ARCADE_PLAYER}="1", SYMLINK+="input/arcade-p1-event"
+SUBSYSTEM=="input", ATTRS{idVendor}=="0079", ATTRS{idProduct}=="0006", ENV{ID_PATH}=="*xhci-hcd.0*", KERNEL=="js*", ENV{ARCADE_PLAYER}="1", SYMLINK+="input/arcade-p1-js"
+
+# Player 2 Physical Port Symlinks (1f00300000.usb / xhci-hcd.1)
+SUBSYSTEM=="input", ATTRS{idVendor}=="0079", ATTRS{idProduct}=="0006", ENV{ID_PATH}=="*xhci-hcd.1*", KERNEL=="event*", ENV{ARCADE_PLAYER}="2", SYMLINK+="input/arcade-p2-event"
+SUBSYSTEM=="input", ATTRS{idVendor}=="0079", ATTRS{idProduct}=="0006", ENV{ID_PATH}=="*xhci-hcd.1*", KERNEL=="js*", ENV{ARCADE_PLAYER}="2", SYMLINK+="input/arcade-p2-js"

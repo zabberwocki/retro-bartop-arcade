@@ -1,0 +1,5 @@
+# DOSBox-Pure: Tap P1 Select to toggle Built-in On-Screen Keyboard & Control Mapper (L3 = 14)
+# Select + Start still exits back to ES-DE!
+input_libretro_device_p1 = "1"
+input_libretro_device_p2 = "1"
+input_player1_btn_select = "14"

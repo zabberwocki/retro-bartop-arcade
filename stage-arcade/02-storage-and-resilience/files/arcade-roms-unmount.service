@@ -1,0 +1,6 @@
+[Unit]
+Description=Lazy Unmount External Arcade ROMs Drive on Removal
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/arcade-mount-roms.sh --unmount

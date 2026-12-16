@@ -1,0 +1,3 @@
+# Nintendo DS (melonDS DS): Tap P1 Select to cycle/swap screens (R2 = 13); Select+Start still exits
+input_libretro_device_p1 = "1"
+input_player1_btn_select = "13"

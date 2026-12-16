@@ -1,0 +1,4 @@
+# Auto-launch Wayland arcade kiosk on tty1 inside a real systemd-logind session
+if [ -z "${WAYLAND_DISPLAY:-}" ] && [ "$(tty 2>/dev/null)" = "/dev/tty1" ]; then
+    exec /usr/local/bin/arcade-start-kiosk.sh
+fi

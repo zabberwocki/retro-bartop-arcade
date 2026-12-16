@@ -1,0 +1,54 @@
+# ==============================================================================
+# Raspberry Pi 5 Bartop Arcade - Boot & Hardware Configuration (/boot/firmware/config.txt)
+# ==============================================================================
+
+[all]
+# Run in 64-bit ARMv8 mode using the 4KB page-size kernel (kernel8.img)
+# Required on Pi 5 for 100% compatibility with ES-DE & ARM64 JIT dynarecs
+arm_64bit=1
+kernel=kernel8.img
+auto_initramfs=1
+
+# KMS/DRM Graphics Stack (Pi 5 VideoCore VII / V3D with 512MB CMA pool)
+dtoverlay=vc4-kms-v3d,cma-512
+max_framebuffers=2
+disable_fw_kms_setup=0
+disable_overscan=1
+
+# Silent Appliance Boot (suppress firmware rainbow screen)
+disable_splash=1
+boot_delay=0
+
+# Audio: Enable onboard HDMI audio (works alongside USB 3.5mm audio DACs)
+dtparam=audio=on
+
+# USB Power: Unlock full 1.6A USB current budget on Pi 5 for external USB HDD + 20 LED buttons
+usb_max_current_enable=1
+
+# Raspberry Pi 5 Active Cooler Thermal Curve (quiet cabinet profile)
+dtparam=cooling_fan=on
+dtparam=fan_temp0=50000,fan_temp0_hyst=5000,fan_temp0_speed=75
+dtparam=fan_temp1=65000,fan_temp1_hyst=5000,fan_temp1_speed=150
+dtparam=fan_temp2=75000,fan_temp2_hyst=5000,fan_temp2_speed=255
+
+# ==============================================================================
+# DISPLAY & RESOLUTION OVERRIDE GUIDE
+# ==============================================================================
+# By default (`DISPLAY_MODE="auto"` in arcade.conf), both Micro-HDMI ports use
+# dynamic HDMI EDID resolution detection for direct Micro-HDMI-to-HDMI cables.
+#
+# TO FORCE A SPECIFIC 4:3 / 5:4 / 16:9 RESOLUTION WITHOUT REBUILDING:
+# Edit `DISPLAY_MODE` in `/boot/firmware/arcade.conf` (recommended), OR uncomment
+# ONE of the `arcade_video_mode=` lines below (synced automatically to HDMI-A-1):
+#
+# --- Common 4:3 / 5:4 VGA Cabinet Monitors ---
+#arcade_video_mode=1024x768@60
+#arcade_video_mode=1280x960@60
+#arcade_video_mode=1280x1024@60
+#arcade_video_mode=800x600@60
+#
+# --- Common 16:9 / 16:10 Widescreen Monitors ---
+#arcade_video_mode=1920x1080@60
+#arcade_video_mode=1366x768@60
+#arcade_video_mode=1280x720@60
+#arcade_video_mode=1440x900@60

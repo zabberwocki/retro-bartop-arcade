@@ -1,0 +1,6 @@
+dosbox_pure_auto_mapping = "true"
+dosbox_pure_bind_unused = "true"
+dosbox_pure_on_screen_keyboard = "true"
+dosbox_pure_mouse_input = "pad"
+dosbox_pure_cycles = "auto"
+dosbox_pure_aspect_correction = "true"

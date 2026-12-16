@@ -1,0 +1,12 @@
+[Unit]
+Description=Initialize Bartop Arcade ALSA/PipeWire Audio Routing at Boot
+After=arcade-boot-config.service sound.target
+Before=arcade-splash.service getty@tty1.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/arcade-audio apply
+
+[Install]
+WantedBy=multi-user.target

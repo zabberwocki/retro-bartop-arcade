@@ -1,0 +1,13 @@
+[Unit]
+Description=Mount External Arcade ROMs USB Hard Drive (Boot Spin-Up Wait)
+After=local-fs.target systemd-udevd.service
+Before=getty@tty1.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/arcade-mount-roms.sh --boot
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target

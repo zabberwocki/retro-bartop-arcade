@@ -1,0 +1,32 @@
+#!/bin/bash
+set -u
+
+# Wrapper invoked by ES-DE to launch RetroArch with deterministic USB port player indices
+# Usage: arcade-launch-game <core_basename> <rom_path>
+
+CORE_NAME="${1:?Missing core basename}"
+shift
+ROM_PATH="${1:?Missing ROM path}"
+
+RUN_DIR="/run/arcade"
+mkdir -p "$RUN_DIR" 2>/dev/null || true
+
+# Resolve physical USB ports -> deterministic Player 1 / Player 2 joypad indices
+/usr/local/bin/arcade-map-controllers 2>/dev/null || true
+
+APPEND_CFG="${RUN_DIR}/retroarch-append.cfg"
+: > "$APPEND_CFG"
+[ -f "${RUN_DIR}/controllers.cfg" ] && cat "${RUN_DIR}/controllers.cfg" >> "$APPEND_CFG"
+[ -f "${RUN_DIR}/video.cfg" ] && cat "${RUN_DIR}/video.cfg" >> "$APPEND_CFG"
+
+export MESA_GL_VERSION_OVERRIDE=3.3
+export MESA_GLSL_VERSION_OVERRIDE=330
+export SDL_VIDEODRIVER="wayland,x11"
+
+CORE_SO="/usr/lib/aarch64-linux-gnu/libretro/${CORE_NAME}_libretro.so"
+
+exec /usr/bin/retroarch -f \
+    --config /home/arcade/.config/retroarch/retroarch.cfg \
+    --appendconfig "$APPEND_CFG" \
+    -L "$CORE_SO" \
+    "$ROM_PATH"

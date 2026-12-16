@@ -1,0 +1,141 @@
+#!/bin/bash
+set -u
+
+# arcade-audio: Switch cabinet audio cleanly between USB 3.5mm DAC and HDMI Audio Extractor
+# Usage:
+#   arcade-audio status
+#   arcade-audio auto | usb | hdmi [volume_pct]
+
+RUN_DIR="/run/arcade"
+ENV_FILE="${RUN_DIR}/env"
+ASOUND_RUN="${RUN_DIR}/asound.conf"
+BOOT_CONF="/boot/firmware/arcade.conf"
+[ -f "$BOOT_CONF" ] || BOOT_CONF="/boot/arcade.conf"
+
+mkdir -p "$RUN_DIR" 2>/dev/null || true
+
+AUDIO_OUTPUT="auto"
+AUDIO_VOLUME="85"
+
+if [ -f "$ENV_FILE" ]; then
+    # shellcheck disable=SC1090
+    source "$ENV_FILE"
+elif [ -f "$BOOT_CONF" ]; then
+    eval "$(tr -d '\r' < "$BOOT_CONF" | grep -E '^(AUDIO_OUTPUT|AUDIO_VOLUME)=')"
+fi
+
+CMD="${1:-apply}"
+if [ "$CMD" = "auto" ] || [ "$CMD" = "usb" ] || [ "$CMD" = "hdmi" ]; then
+    AUDIO_OUTPUT="$CMD"
+    if [ -n "${2:-}" ]; then
+        AUDIO_VOLUME="$2"
+    fi
+    # Persist choice to /boot/firmware/arcade.conf if invoked interactively as root
+    if [ -f "$BOOT_CONF" ] && [ -w "$BOOT_CONF" ]; then
+        sed -i -E "s|^AUDIO_OUTPUT=.*|AUDIO_OUTPUT=\"${AUDIO_OUTPUT}\"|" "$BOOT_CONF" || true
+        [ -n "${2:-}" ] && sed -i -E "s|^AUDIO_VOLUME=.*|AUDIO_VOLUME=\"${AUDIO_VOLUME}\"|" "$BOOT_CONF" || true
+    fi
+fi
+
+detect_alsa_cards() {
+    USB_CARD=""
+    HDMI_CARD=""
+    if [ -r /proc/asound/cards ]; then
+        USB_CARD=$(awk '/USB-Audio/ {print $1; exit}' /proc/asound/cards | tr -d '[:space:]')
+        HDMI_CARD=$(awk '/vc4-hdmi|vc4hdmi/ {print $1; exit}' /proc/asound/cards | tr -d '[:space:]')
+    fi
+}
+
+detect_alsa_cards
+
+if [ "$CMD" = "status" ]; then
+    echo "Configured mode : ${AUDIO_OUTPUT} (volume ${AUDIO_VOLUME}%)"
+    echo "Detected USB DAC: ${USB_CARD:-none}"
+    echo "Detected HDMI   : ${HDMI_CARD:-none}"
+    if command -v wpctl >/dev/null 2>&1 && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
+        wpctl status | sed -n '/Sinks:/,/Sources:/p'
+    fi
+    exit 0
+fi
+
+# Choose target ALSA card
+TARGET_TYPE="hdmi"
+TARGET_CARD="${HDMI_CARD:-0}"
+
+case "${AUDIO_OUTPUT,,}" in
+    usb)
+        if [ -n "$USB_CARD" ]; then
+            TARGET_TYPE="usb"
+            TARGET_CARD="$USB_CARD"
+        fi
+        ;;
+    hdmi)
+        TARGET_TYPE="hdmi"
+        [ -n "$HDMI_CARD" ] && TARGET_CARD="$HDMI_CARD"
+        ;;
+    auto|*)
+        if [ -n "$USB_CARD" ]; then
+            TARGET_TYPE="usb"
+            TARGET_CARD="$USB_CARD"
+        elif [ -n "$HDMI_CARD" ]; then
+            TARGET_TYPE="hdmi"
+            TARGET_CARD="$HDMI_CARD"
+        fi
+        ;;
+esac
+
+# Write ALSA fallback configuration to /run/arcade/asound.conf (linked by /etc/asound.conf)
+if [ -w "$RUN_DIR" ] || [ -w "$ASOUND_RUN" ]; then
+    if command -v pipewire >/dev/null 2>&1; then
+        cat > "$ASOUND_RUN" << 'EOF'
+# PipeWire (pipewire-alsa) owns the default ALSA device; routing is done via wpctl
+EOF
+    elif [ "$TARGET_TYPE" = "hdmi" ]; then
+        cat > "$ASOUND_RUN" << EOF
+pcm.!default {
+    type plug
+    slave.pcm "hdmi:CARD=${TARGET_CARD},DEV=0"
+}
+ctl.!default {
+    type hw
+    card ${TARGET_CARD}
+}
+EOF
+    else
+        cat > "$ASOUND_RUN" << EOF
+pcm.!default {
+    type plug
+    slave.pcm "plughw:${TARGET_CARD},0"
+}
+ctl.!default {
+    type hw
+    card ${TARGET_CARD}
+}
+EOF
+    fi
+fi
+
+# If running inside the user PipeWire/WirePlumber session, set the default PipeWire sink & volume
+if command -v wpctl >/dev/null 2>&1 && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
+    SINK_ID=""
+    if [ "$TARGET_TYPE" = "usb" ]; then
+        SINK_ID=$(wpctl status 2>/dev/null | sed -n '/Sinks:/,/Sources:/p' | grep -iE 'usb|dac|audio adapter' | grep -Eo '[0-9]+\.' | head -n1 | tr -d '.')
+    else
+        SINK_ID=$(wpctl status 2>/dev/null | sed -n '/Sinks:/,/Sources:/p' | grep -iE 'hdmi' | grep -Eo '[0-9]+\.' | head -n1 | tr -d '.')
+    fi
+    if [ -n "$SINK_ID" ]; then
+        wpctl set-default "$SINK_ID" 2>/dev/null || true
+        wpctl set-mute "$SINK_ID" 0 2>/dev/null || true
+        wpctl set-volume "$SINK_ID" "${AUDIO_VOLUME}%" 2>/dev/null || true
+    else
+        wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 2>/dev/null || true
+        wpctl set-volume @DEFAULT_AUDIO_SINK@ "${AUDIO_VOLUME}%" 2>/dev/null || true
+    fi
+fi
+
+# Also unmute & set ALSA mixer controls if present (especially for USB 3.5mm DACs)
+if [ -n "$TARGET_CARD" ] && command -v amixer >/dev/null 2>&1; then
+    for ctl in PCM Speaker Master Headphone; do
+        amixer -q -c "$TARGET_CARD" sset "$ctl" "${AUDIO_VOLUME}%" unmute 2>/dev/null || true
+    done
+fi

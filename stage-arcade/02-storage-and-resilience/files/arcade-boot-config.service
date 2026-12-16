@@ -1,0 +1,12 @@
+[Unit]
+Description=Apply /boot/firmware/arcade.conf Cabinet Settings at Boot
+After=local-fs.target NetworkManager.service systemd-rfkill.service
+Before=arcade-roms-mount.service getty@tty1.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/arcade-boot-config.sh
+
+[Install]
+WantedBy=multi-user.target

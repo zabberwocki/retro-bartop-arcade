@@ -1,0 +1,24 @@
+Window.SetBackgroundTopColor(0.03, 0.04, 0.08);
+Window.SetBackgroundBottomColor(0.03, 0.04, 0.08);
+
+raw_image = Image("splash.png");
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+img_w = raw_image.GetWidth();
+img_h = raw_image.GetHeight();
+
+if (img_w > 0 && img_h > 0) {
+    scale_x = screen_w / img_w;
+    scale_y = screen_h / img_h;
+    scale = scale_x;
+    if (scale_y < scale_x) {
+        scale = scale_y;
+    }
+    scaled_w = Math.Int(img_w * scale);
+    scaled_h = Math.Int(img_h * scale);
+    scaled_image = raw_image.Scale(scaled_w, scaled_h);
+    sprite = Sprite(scaled_image);
+    sprite.SetX(Window.GetX() + (screen_w - scaled_w) / 2);
+    sprite.SetY(Window.GetY() + (screen_h - scaled_h) / 2);
+    sprite.SetZ(10);
+}

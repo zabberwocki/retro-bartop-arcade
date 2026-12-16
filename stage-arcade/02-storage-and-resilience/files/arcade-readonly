@@ -1,0 +1,39 @@
+#!/bin/bash
+set -e
+
+if [ "$(id -u)" -ne 0 ]; then
+    echo "Usage: sudo arcade-readonly [status|enable|disable]"
+    exit 1
+fi
+
+ACTION="${1:-status}"
+
+case "$ACTION" in
+    status)
+        if grep -q ' / overlay ' /proc/mounts; then
+            echo "Root filesystem status: READ-ONLY (OverlayFS ACTIVE - safe for hard cabinet power-off)"
+        else
+            echo "Root filesystem status: WRITABLE (tmpfs RAM logs active; run 'sudo arcade-readonly enable' to lock root)"
+        fi
+        if mountpoint -q /mnt/arcade_roms; then
+            echo "External ROMs drive (/mnt/arcade_roms): MOUNTED READ-WRITE (saves & states persist normally)"
+        else
+            echo "External ROMs drive (/mnt/arcade_roms): NOT MOUNTED"
+        fi
+        ;;
+    enable)
+        echo "Enabling OverlayFS read-only protection on SD card root filesystem..."
+        echo "Note: /mnt/arcade_roms remains read-write so game saves and states continue to persist."
+        raspi-config nonint do_overlayfs 0
+        echo "Done! Reboot ('sudo reboot') to activate read-only root protection."
+        ;;
+    disable)
+        echo "Disabling OverlayFS read-only protection so OS changes persist..."
+        raspi-config nonint do_overlayfs 1
+        echo "Done! Reboot ('sudo reboot') to mount root read-write."
+        ;;
+    *)
+        echo "Usage: sudo arcade-readonly [status|enable|disable]"
+        exit 1
+        ;;
+esac

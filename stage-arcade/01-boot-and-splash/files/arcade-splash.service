@@ -1,0 +1,14 @@
+[Unit]
+Description=Bartop Arcade Custom Splash Screen Sync & Video Intro
+DefaultDependencies=no
+After=systemd-udev-settle.service local-fs.target arcade-audio-init.service
+Before=getty@tty1.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/arcade-splash.sh
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

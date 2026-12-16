@@ -1,0 +1,7 @@
+.build/
+deploy/*.img
+deploy/*.img.xz
+deploy/*.zip
+deploy/*.sha256
+__pycache__/
+*.pyc

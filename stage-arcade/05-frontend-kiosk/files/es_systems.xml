@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<!-- Bartop Arcade Custom ES-DE System Bindings -->
+<systemList>
+    <system>
+        <name>dos</name>
+        <fullname>DOS</fullname>
+        <path>%ROMPATH%/dos</path>
+        <extension>.bat .BAT .com .COM .conf .CONF .cue .CUE .dosz .DOSZ .exe .EXE .img .IMG .ima .IMA .iso .ISO .m3u .M3U .vhd .VHD .zip .ZIP</extension>
+        <command label="DOSBox-Pure (Recommended)">/usr/local/bin/arcade-launch-game dosbox_pure %ROM%</command>
+        <platform>pc</platform>
+        <theme>dos</theme>
+    </system>
+
+    <system>
+        <name>gbc</name>
+        <fullname>Nintendo Game Boy Color</fullname>
+        <path>%ROMPATH%/gbc</path>
+        <extension>.gb .GB .gbc .GBC .7z .7Z .zip .ZIP</extension>
+        <command label="Gambatte (Default)">/usr/local/bin/arcade-launch-game gambatte %ROM%</command>
+        <command label="SameBoy">/usr/local/bin/arcade-launch-game sameboy %ROM%</command>
+        <command label="Gearboy">/usr/local/bin/arcade-launch-game gearboy %ROM%</command>
+        <platform>gbc</platform>
+        <theme>gbc</theme>
+    </system>
+
+    <system>
+        <name>gba</name>
+        <fullname>Nintendo Game Boy Advance</fullname>
+        <path>%ROMPATH%/gba</path>
+        <extension>.agb .AGB .bin .BIN .gba .GBA .gb .GB .gbc .GBC .7z .7Z .zip .ZIP</extension>
+        <command label="mGBA (Default)">/usr/local/bin/arcade-launch-game mgba %ROM%</command>
+        <platform>gba</platform>
+        <theme>gba</theme>
+    </system>
+
+    <system>
+        <name>nes</name>
+        <fullname>Nintendo Entertainment System</fullname>
+        <path>%ROMPATH%/nes</path>
+        <extension>.fds .FDS .nes .NES .unf .UNF .unif .UNIF .7z .7Z .zip .ZIP</extension>
+        <command label="FCEUmm (Default)">/usr/local/bin/arcade-launch-game fceumm %ROM%</command>
+        <platform>nes</platform>
+        <theme>nes</theme>
+    </system>
+
+    <system>
+        <name>n64</name>
+        <fullname>Nintendo 64</fullname>
+        <path>%ROMPATH%/n64</path>
+        <extension>.n64 .N64 .ndd .NDD .u1 .U1 .v64 .V64 .z64 .Z64 .7z .7Z .zip .ZIP</extension>
+        <command label="Mupen64Plus-Next (Default)">/usr/local/bin/arcade-launch-game mupen64plus_next %ROM%</command>
+        <platform>n64</platform>
+        <theme>n64</theme>
+    </system>
+
+    <system>
+        <name>nds</name>
+        <fullname>Nintendo DS</fullname>
+        <path>%ROMPATH%/nds</path>
+        <extension>.app .APP .bin .BIN .nds .NDS .ids .IDS .dsi .DSI .7z .7Z .zip .ZIP</extension>
+        <command label="melonDS DS (Default)">/usr/local/bin/arcade-launch-game melondsds %ROM%</command>
+        <command label="melonDS (Legacy)">/usr/local/bin/arcade-launch-game melonds %ROM%</command>
+        <platform>nds</platform>
+        <theme>nds</theme>
+    </system>
+
+    <system>
+        <name>psx</name>
+        <fullname>Sony PlayStation</fullname>
+        <path>%ROMPATH%/psx</path>
+        <extension>.bin .BIN .cbn .CBN .ccd .CCD .chd .CHD .cue .CUE .ecm .ECM .exe .EXE .img .IMG .iso .ISO .m3u .M3U .mdf .MDF .mds .MDS .minipsf .MINIPSF .pbp .PBP .psexe .PSEXE .psf .PSF .toc .TOC .z .Z .znx .ZNX .7z .7Z .zip .ZIP</extension>
+        <command label="SwanStation (Default)">/usr/local/bin/arcade-launch-game swanstation %ROM%</command>
+        <command label="PCSX-ReARMed">/usr/local/bin/arcade-launch-game pcsx_rearmed %ROM%</command>
+        <platform>psx</platform>
+        <theme>psx</theme>
+    </system>
+
+    <system>
+        <name>genesis</name>
+        <fullname>Sega Genesis</fullname>
+        <path>%ROMPATH%/genesis</path>
+        <extension>.68k .68K .bin .BIN .bms .BMS .chd .CHD .cue .CUE .gen .GEN .iso .ISO .m3u .M3U .md .MD .mdx .MDX .sgd .SGD .smd .SMD .sms .SMS .7z .7Z .zip .ZIP</extension>
+        <command label="Genesis Plus GX (Default)">/usr/local/bin/arcade-launch-game genesis_plus_gx %ROM%</command>
+        <platform>genesis</platform>
+        <theme>genesis</theme>
+    </system>
+
+    <system>
+        <name>snes</name>
+        <fullname>Super Nintendo Entertainment System</fullname>
+        <path>%ROMPATH%/snes</path>
+        <extension>.bs .BS .fig .FIG .sfc .SFC .smc .SMC .st .ST .swc .SWC .7z .7Z .zip .ZIP</extension>
+        <command label="Snes9x (Default)">/usr/local/bin/arcade-launch-game snes9x %ROM%</command>
+        <platform>snes</platform>
+        <theme>snes</theme>
+    </system>
+
+    <system>
+        <name>arcade</name>
+        <fullname>Arcade</fullname>
+        <path>%ROMPATH%/arcade</path>
+        <extension>.7z .7Z .zip .ZIP</extension>
+        <command label="FinalBurn Neo (Default)">/usr/local/bin/arcade-launch-game fbneo %ROM%</command>
+        <command label="MAME 2003-Plus">/usr/local/bin/arcade-launch-game mame2003_plus %ROM%</command>
+        <platform>arcade</platform>
+        <theme>arcade</theme>
+    </system>
+
+    <system>
+        <name>fbneo</name>
+        <fullname>FinalBurn Neo</fullname>
+        <path>%ROMPATH%/fbneo</path>
+        <extension>.7z .7Z .zip .ZIP</extension>
+        <command label="FinalBurn Neo (Default)">/usr/local/bin/arcade-launch-game fbneo %ROM%</command>
+        <platform>arcade</platform>
+        <theme>fbneo</theme>
+    </system>
+
+    <system>
+        <name>mame</name>
+        <fullname>MAME</fullname>
+        <path>%ROMPATH%/mame</path>
+        <extension>.7z .7Z .zip .ZIP</extension>
+        <command label="MAME 2003-Plus (Default)">/usr/local/bin/arcade-launch-game mame2003_plus %ROM%</command>
+        <command label="FinalBurn Neo">/usr/local/bin/arcade-launch-game fbneo %ROM%</command>
+        <platform>arcade</platform>
+        <theme>mame</theme>
+    </system>
+</systemList>

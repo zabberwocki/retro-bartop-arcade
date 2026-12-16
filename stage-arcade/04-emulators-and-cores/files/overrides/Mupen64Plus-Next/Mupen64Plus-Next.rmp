@@ -1,0 +1,6 @@
+# N64 Remap: Map P1 L1 button -> N64 Z-Trigger (L2=12), R1 -> R-Shoulder (11)
+# Cluster: B -> N64 A (0), Y -> N64 B (2), A -> C-Down, X -> C-Left
+input_libretro_device_p1 = "1"
+input_libretro_device_p2 = "1"
+input_player1_btn_l = "12"
+input_player1_btn_r = "11"

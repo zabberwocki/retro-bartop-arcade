@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Bartop Arcade Splash
+Description=Aspect-preserving fullscreen splash screen for Pi 5 Bartop Arcade
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/arcade
+ScriptFile=/usr/share/plymouth/themes/arcade/arcade.script

@@ -1,0 +1,8 @@
+melonds_number_of_screen_layouts = "3"
+melonds_screen_layout1 = "hybrid-top"
+melonds_screen_layout2 = "hybrid-bottom"
+melonds_screen_layout3 = "left-right"
+melonds_screen_gap = "0"
+melonds_swap_screen_mode = "Toggle"
+melonds_jit_enable = "enabled"
+melonds_touch_mode = "Joystick"

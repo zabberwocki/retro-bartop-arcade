@@ -1,0 +1,7 @@
+[Unit]
+Description=Hotplug Mount External Arcade ROMs Drive (%I)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/arcade-mount-roms.sh --dev %I
